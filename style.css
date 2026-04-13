@@ -1,0 +1,260 @@
+/*
+  CSS — L'APPARENCE
+  =================
+  CSS s'occupe uniquement du LOOK : couleurs, tailles, espacements.
+  Il ne sait pas lire une BDD (PHP) ni réagir aux clics (JS).
+
+  Structure de ce fichier :
+    1. Variables globales (couleurs réutilisables)
+    2. Reset de base
+    3. Layout principal
+    4. Formulaire
+    5. Messages de feedback
+    6. Cartes de notes
+    7. Animations
+*/
+
+
+/* ============================================================
+   1. VARIABLES CSS
+   
+   On définit les couleurs UNE FOIS ici.
+   Partout ailleurs on écrit var(--ma-couleur).
+   Si on veut changer la couleur principale, on ne change qu'ici.
+============================================================ */
+:root {
+  --couleur-principale: #4f46e5;   /* indigo */
+  --couleur-hover:      #4338ca;
+  --couleur-fond:       #f8fafc;
+  --couleur-carte:      #ffffff;
+  --couleur-texte:      #1e293b;
+  --couleur-gris:       #64748b;
+  --couleur-succes:     #059669;
+  --couleur-erreur:     #dc2626;
+  --ombre:              0 1px 3px rgba(0,0,0,0.1);
+  --rayon:              8px;
+}
+
+
+/* ============================================================
+   2. RESET DE BASE
+   
+   Les navigateurs appliquent des styles par défaut différents.
+   On remet les compteurs à zéro pour partir sur la même base.
+============================================================ */
+* {
+  box-sizing: border-box; /* le padding ne s'ajoute plus à la largeur */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+
+
+/* ============================================================
+   3. LAYOUT PRINCIPAL
+   
+   .container centre le contenu et le limite en largeur.
+   Sans ça, sur grand écran le texte s'étirerait sur toute la page.
+============================================================ */
+.container {
+  max-width: 640px;      /* largeur max : 640px */
+  margin: 0 auto;        /* centré horizontalement */
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--couleur-principale);
+}
+
+
+/* ============================================================
+   4. FORMULAIRE
+============================================================ */
+form {
+  background: var(--couleur-carte);
+  padding: 1.5rem;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  margin-bottom: 1.5rem;
+}
+
+.champ {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;          /* label sur sa propre ligne */
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.375rem;
+  color: var(--couleur-gris);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--rayon);
+  font-size: 1rem;
+  font-family: inherit;    /* sinon le textarea utilise une police différente */
+  transition: border-color 0.2s;
+}
+
+/* Quand le champ est actif, on le met en valeur */
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;                           /* on supprime l'outline natif */
+  border-color: var(--couleur-principale); /* et on met le nôtre */
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+textarea {
+  resize: vertical; /* l'utilisateur peut redimensionner verticalement */
+}
+
+button[type="submit"] {
+  background: var(--couleur-principale);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--rayon);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button[type="submit"]:hover {
+  background: var(--couleur-hover);
+}
+
+/* Petit effet de "pression" au clic */
+button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* État désactivé pendant que fetch() tourne */
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   5. MESSAGES DE FEEDBACK
+   
+   Le message est caché par défaut (style="display:none" dans HTML).
+   JS lui ajoute une classe 'succes' ou 'erreur' et l'affiche.
+============================================================ */
+.message {
+  padding: 0.875rem 1rem;
+  border-radius: var(--rayon);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.message.succes {
+  background: #d1fae5;
+  color: var(--couleur-succes);
+  border-left: 4px solid var(--couleur-succes);
+}
+
+.message.erreur {
+  background: #fee2e2;
+  color: var(--couleur-erreur);
+  border-left: 4px solid var(--couleur-erreur);
+}
+
+
+/* ============================================================
+   6. CARTES DE NOTES
+   
+   Chaque note est affichée dans une "carte".
+   JS crée ces éléments dynamiquement et les injecte dans #liste-notes.
+============================================================ */
+.note-carte {
+  background: var(--couleur-carte);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+
+  /* Pour positionner le bouton supprimer en absolu à l'intérieur */
+  position: relative;
+}
+
+.note-carte h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  padding-right: 2rem; /* espace pour le bouton supprimer */
+}
+
+.note-carte p {
+  color: var(--couleur-gris);
+  font-size: 0.95rem;
+}
+
+.note-date {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 0.75rem;
+}
+
+/* Bouton de suppression positionné en haut à droite de la carte */
+.btn-supprimer {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  transition: color 0.2s;
+  padding: 0.25rem;
+}
+
+.btn-supprimer:hover {
+  color: var(--couleur-erreur);
+}
+
+.chargement {
+  color: var(--couleur-gris);
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+}
+
+
+/* ============================================================
+   7. ANIMATIONS
+   
+   Quand une carte s'ajoute, elle "glisse" depuis le haut.
+   JS ajoute la classe 'note-carte' → l'animation se déclenche.
+============================================================ */
+@keyframes glisser {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.note-carte {
+  animation: glisser 0.25s ease-out;
+}

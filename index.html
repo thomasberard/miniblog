@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Blog</title>
+
+  <!--
+    HTML — LE SQUELETTE
+    ===================
+    HTML définit la STRUCTURE de la page : ce qu'il y a dedans.
+    Il ne s'occupe pas de l'apparence (CSS) ni du comportement (JS).
+    
+    Ici on a trois zones principales :
+      1. Un formulaire pour écrire une note
+      2. Un message de feedback (caché par défaut)
+      3. Une zone pour afficher les notes
+  -->
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>📝 Mes notes</h1>
+
+    <!-- ====================================================
+         ZONE 1 : Formulaire d'ajout
+         
+         action="api.php" → quand on soumet, ça envoie les
+         données au fichier api.php côté serveur
+         
+         method="POST" → les données voyagent dans le corps
+         de la requête (pas dans l'URL, contrairement à GET)
+         
+         id="form-note" → JS va cibler ce formulaire pour
+         intercepter la soumission et utiliser fetch() à la place
+    ==================================================== -->
+    <form id="form-note" action="api.php" method="POST">
+
+      <!-- input hidden : l'utilisateur ne le voit pas,
+           mais il indique à PHP quelle action effectuer -->
+      <input type="hidden" name="action" value="ajouter">
+
+      <div class="champ">
+        <label for="titre">Titre</label>
+        <input
+          type="text"
+          id="titre"
+          name="titre"
+          placeholder="Ex : Ma première note"
+          required
+        >
+        <!-- required → le navigateur bloque la soumission si vide
+             (première ligne de défense, PHP vérifie aussi côté serveur) -->
+      </div>
+
+      <div class="champ">
+        <label for="contenu">Contenu</label>
+        <textarea
+          id="contenu"
+          name="contenu"
+          rows="4"
+          placeholder="Écris ta note ici..."
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit">Ajouter la note</button>
+
+    </form>
+
+    <!-- ====================================================
+         ZONE 2 : Message de feedback
+         
+         Caché par défaut (voir CSS : display: none)
+         JS l'affiche après avoir reçu la réponse de PHP
+    ==================================================== -->
+    <div id="message" class="message" style="display:none;"></div>
+
+    <!-- ====================================================
+         ZONE 3 : Affichage des notes
+         
+         Cette div est VIDE dans le HTML.
+         PHP (en mode classique) ou JS (avec fetch) va la remplir.
+    ==================================================== -->
+    <div id="liste-notes">
+      <!-- Les notes seront injectées ici par PHP ou par JavaScript -->
+      <p class="chargement">Chargement des notes...</p>
+    </div>
+
+  </div><!-- fin .container -->
+
+  <!--
+    Le script est chargé EN BAS du body.
+    Pourquoi ? Pour que le HTML soit déjà parsé quand JS s'exécute.
+    Sinon, getElementById() ne trouverait rien.
+  -->
+  <script src="app.js"></script>
+
+</body>
+</html>
